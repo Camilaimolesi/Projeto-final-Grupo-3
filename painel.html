@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GYM - Área do Aluno</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <header>
+      <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+          <a
+            href="index.html"
+            class="navbar-brand mb-0 h1"
+            style="text-decoration: none; color: inherit; cursor: pointer"
+          >
+            GYM - Painel | <span id="nomeUsuario">Carregando...</span>
+          </a>
+          <button id="btnSair" class="btn btn-outline-danger btn-sm">
+            Sair (Logout)
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container my-5">
+      <div class="row">
+        <div class="col-md-3 mb-4">
+          <div class="list-group" id="list-tab" role="tablist">
+            <a
+              class="list-group-item list-group-item-action active"
+              id="list-perfil-list"
+              data-bs-toggle="list"
+              href="#list-perfil"
+              role="tab"
+              >Meu Perfil</a
+            >
+            <a
+              class="list-group-item list-group-item-action"
+              id="list-treinos-list"
+              data-bs-toggle="list"
+              href="#list-treinos"
+              role="tab"
+              >Meus Treinos (Itens)</a
+            >
+            <!-- Abas Admin (escondidas para não-admin) -->
+            <a
+              class="list-group-item list-group-item-action"
+              id="list-admin-usuarios-list"
+              data-bs-toggle="list"
+              href="#list-admin-usuarios"
+              role="tab"
+              style="display: none"
+              >👥 Usuários</a
+            >
+            <a
+              class="list-group-item list-group-item-action"
+              id="list-admin-modalidades-list"
+              data-bs-toggle="list"
+              href="#list-admin-modalidades"
+              role="tab"
+              style="display: none"
+              >🏋️ Modalidades</a
+            >
+            <a
+              class="list-group-item list-group-item-action"
+              id="list-admin-horarios-list"
+              data-bs-toggle="list"
+              href="#list-admin-horarios"
+              role="tab"
+              style="display: none"
+              >🕒 Horários</a
+            >
+            <a
+              class="list-group-item list-group-item-action"
+              id="list-admin-historia-list"
+              data-bs-toggle="list"
+              href="#list-admin-historia"
+              role="tab"
+              style="display: none"
+              >📖 História</a
+            >
+            <a
+              class="list-group-item list-group-item-action"
+              id="list-admin-contatos-list"
+              data-bs-toggle="list"
+              href="#list-admin-contatos"
+              role="tab"
+              style="display: none"
+              >📧 Mensagens</a
+            >
+          </div>
+        </div>
+
+        <div class="col-md-9">
+          <div class="tab-content" id="nav-tabContent">
+            <!-- Aba: Meu Perfil -->
+            <div
+              class="tab-pane fade show active"
+              id="list-perfil"
+              role="tabpanel"
+            >
+              <div class="card p-4">
+                <h3>Editar Perfil</h3>
+
+                <div
+                  id="mensagemPerfil"
+                  class="alert d-none"
+                  role="alert"
+                ></div>
+
+                <form id="formPerfil">
+                  <div class="mb-3">
+                    <label>Nome</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="nome_perfil"
+                      id="inputNome"
+                      required
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label>E-mail</label>
+                    <input
+                      type="email"
+                      class="form-control"
+                      name="email_perfil"
+                      id="inputEmail"
+                      required
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label
+                      >Nova Senha
+                      <small class="text-muted"
+                        >(Deixe em branco para não alterar)</small
+                      ></label
+                    >
+                    <input
+                      type="password"
+                      class="form-control"
+                      name="senha_perfil"
+                      id="inputSenha"
+                    />
+                  </div>
+                  <button type="submit" class="btn btn-primary">
+                    Salvar Alterações
+                  </button>
+                  <hr />
+                  <button
+                    type="button"
+                    id="btnExcluirConta"
+                    class="btn btn-danger float-end"
+                  >
+                    Excluir Minha Conta
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Aba: Meus Treinos (Agendamentos) -->
+            <div class="tab-pane fade" id="list-treinos" role="tabpanel">
+              <div
+                class="d-flex justify-content-between align-items-center mb-3"
+              >
+                <h3>Meus Agendamentos</h3>
+                <button
+                  class="btn btn-primary"
+                  data-bs-toggle="modal"
+                  data-bs-target="#modalNovoAgendamento"
+                >
+                  + Novo Agendamento
+                </button>
+              </div>
+
+              <div
+                id="mensagemAgendamentos"
+                class="alert d-none"
+                role="alert"
+              ></div>
+
+              <div id="listaAgendamentos">
+                <div class="text-center py-5">
+                  <div class="spinner-border" role="status">
+                    <span class="visually-hidden">Carregando...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Aba: Admin - Usuários -->
+            <div class="tab-pane fade" id="list-admin-usuarios" role="tabpanel">
+              <h3>Gestão de Usuários</h3>
+              <div class="alert alert-info">
+                Área restrita a administradores.
+              </div>
+
+              <div id="listaUsuariosAdmin">
+                <div class="text-center py-5">
+                  <div class="spinner-border" role="status">
+                    <span class="visually-hidden">Carregando...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Aba: Admin - Modalidades -->
+            <div
+              class="tab-pane fade"
+              id="list-admin-modalidades"
+              role="tabpanel"
+            >
+              <div
+                class="d-flex justify-content-between align-items-center mb-3"
+              >
+                <h3>Gestão de Modalidades</h3>
+                <button
+                  id="btnNovaModalidade"
+                  class="btn btn-success"
+                  data-bs-toggle="modal"
+                  data-bs-target="#modalNovaModalidade"
+                >
+                  + Nova Modalidade
+                </button>
+              </div>
+
+              <div
+                id="mensagemModalidades"
+                class="alert d-none"
+                role="alert"
+              ></div>
+
+              <div id="listaModalidadesAdmin">
+                <div class="text-center py-5">
+                  <div class="spinner-border" role="status">
+                    <span class="visually-hidden">Carregando...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Aba: Admin - Horários -->
+            <div class="tab-pane fade" id="list-admin-horarios" role="tabpanel">
+              <div
+                class="d-flex justify-content-between align-items-center mb-3"
+              >
+                <h3>Gestão de Horários das Modalidades</h3>
+                <button
+                  id="btnNovoHorario"
+                  class="btn btn-success"
+                  data-bs-toggle="modal"
+                  data-bs-target="#modalNovoHorario"
+                >
+                  + Novo Horário
+                </button>
+              </div>
+
+              <div
+                id="mensagemHorarios"
+                class="alert d-none"
+                role="alert"
+              ></div>
+
+              <div class="mb-3">
+                <label class="form-label">Filtrar por Modalidade:</label>
+                <select class="form-select" id="filtroModalidadeHorarios">
+                  <option value="">Todas as Modalidades</option>
+                </select>
+              </div>
+
+              <div id="listaHorariosAdmin">
+                <div class="text-center py-5">
+                  <div class="spinner-border" role="status">
+                    <span class="visually-hidden">Carregando...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Aba: Admin - História -->
+            <div class="tab-pane fade" id="list-admin-historia" role="tabpanel">
+              <h3>Gerenciar História da Academia</h3>
+
+              <div
+                id="mensagemHistoria"
+                class="alert d-none"
+                role="alert"
+              ></div>
+
+              <form id="formHistoria">
+                <div class="mb-3">
+                  <label class="form-label">Texto da História</label>
+                  <textarea
+                    class="form-control"
+                    name="historia"
+                    id="textareaHistoria"
+                    rows="15"
+                    required
+                    placeholder="Digite a história da academia aqui..."
+                  ></textarea>
+                  <small class="text-muted">Mínimo de 50 caracteres</small>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  Salvar História
+                </button>
+              </form>
+            </div>
+
+            <!-- Aba: Admin - Mensagens de Contato -->
+            <div class="tab-pane fade" id="list-admin-contatos" role="tabpanel">
+              <h3>Mensagens Recebidas (Fale Conosco)</h3>
+              <div class="alert alert-info">
+                Mensagens enviadas pelos visitantes através do formulário de
+                contato.
+              </div>
+
+              <div id="listaContatosAdmin">
+                <div class="text-center py-5">
+                  <div class="spinner-border" role="status">
+                    <span class="visually-hidden">Carregando...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Modal: Novo Agendamento -->
+    <div class="modal fade" id="modalNovoAgendamento" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Novo Agendamento</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <form id="formNovoAgendamento">
+            <div class="modal-body">
+              <div class="mb-3">
+                <label class="form-label">1. Escolha a Modalidade</label>
+                <select class="form-select" id="selectModalidade" required>
+                  <option value="">Carregando...</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">2. Escolha a Data</label>
+                <input
+                  type="date"
+                  class="form-control"
+                  id="inputDataAgendamento"
+                  name="data_agendamento"
+                  required
+                />
+                <small class="text-muted">Selecione a data da aula</small>
+              </div>
+
+              <div
+                id="horariosDisponiveisContainer"
+                class="mb-3"
+                style="display: none"
+              >
+                <label class="form-label">3. Escolha o Horário</label>
+                <div id="listaHorariosDisponiveis" class="list-group">
+                  <!-- Horários serão carregados aqui -->
+                </div>
+                <input
+                  type="hidden"
+                  name="horario_id"
+                  id="inputHorarioId"
+                  required
+                />
+              </div>
+
+              <div
+                id="mensagemSemHorarios"
+                class="alert alert-warning"
+                style="display: none"
+              >
+                Não há horários disponíveis para esta modalidade neste dia da
+                semana. Tente outra data.
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+              >
+                Cancelar
+              </button>
+              <button
+                type="submit"
+                class="btn btn-primary"
+                id="btnConfirmarAgendamento"
+              >
+                Confirmar Agendamento
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-4 mt-auto">
+      <div class="container">
+        <p class="mb-1">&copy; 2026 GYM. Todos os direitos reservados.</p>
+        <p class="small text-white-50">
+          Transformando vidas através do movimento.
+        </p>
+
+        <div class="mt-3">
+          <i
+            class="fab fa-instagram mx-2"
+            style="font-size: 20px; cursor: pointer"
+          ></i>
+          <i
+            class="fab fa-facebook mx-2"
+            style="font-size: 20px; cursor: pointer"
+          ></i>
+          <i
+            class="fab fa-youtube mx-2"
+            style="font-size: 20px; cursor: pointer"
+          ></i>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal: Nova/Editar Modalidade -->
+    <div class="modal fade" id="modalNovaModalidade" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="tituloModalModalidade">
+              Nova Modalidade
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <form id="formNovaModalidade">
+            <input type="hidden" name="modalidade_id" id="inputModalidadeId" />
+            <div class="modal-body">
+              <div class="mb-3">
+                <label class="form-label">Nome da Modalidade</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  name="nome"
+                  id="inputModalidadeNome"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Descrição</label>
+                <textarea
+                  class="form-control"
+                  name="descricao"
+                  id="inputModalidadeDescricao"
+                  rows="3"
+                  required
+                ></textarea>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Duração (minutos)</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    name="duracao_minutos"
+                    id="inputModalidadeDuracao"
+                    min="1"
+                    required
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Capacidade Máxima</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    name="capacidade_maxima"
+                    id="inputModalidadeCapacidade"
+                    min="1"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Imagem da Modalidade</label>
+                <select
+                  class="form-select"
+                  name="imagem_url"
+                  id="inputModalidadeImagem"
+                  required
+                >
+                  <option value="img/musculacao.jpg">Musculação</option>
+                  <option value="img/pilates.jpg">Pilates</option>
+                  <option value="img/natacao.jpg">Natação</option>
+                  <option value="img/yoga.jpg">Yoga</option>
+                  <option value="img/muaythai.jpg">Muay Thai</option>
+                  <option value="img/fitdance.jpg">FitDance</option>
+                  <option value="img/crosstraining.jpg">Cross Training</option>
+                  <option value="img/spinning.jpg">Spinning</option>
+                  <option value="img/hidroginastica.jpg">Hidroginástica</option>
+                  <option value="img/boxe.jpg">Boxe</option>
+                </select>
+                <small class="text-muted"
+                  >Escolha a imagem que melhor representa esta modalidade</small
+                >
+              </div>
+              <div class="mb-3">
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    name="ativo"
+                    id="inputModalidadeAtivo"
+                    checked
+                  />
+                  <label class="form-check-label" for="inputModalidadeAtivo">
+                    Modalidade ativa (disponível para agendamento)
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+              >
+                Cancelar
+              </button>
+              <button
+                type="submit"
+                class="btn btn-success"
+                id="btnSalvarModalidade"
+              >
+                Salvar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Novo/Editar Horário -->
+    <div class="modal fade" id="modalNovoHorario" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="tituloModalHorario">Novo Horário</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <form id="formNovoHorario">
+            <input type="hidden" name="horario_id" id="inputHorarioId" />
+            <div class="modal-body">
+              <div class="mb-3">
+                <label class="form-label">Modalidade</label>
+                <select
+                  class="form-select"
+                  name="modalidade_id"
+                  id="inputHorarioModalidade"
+                  required
+                >
+                  <option value="">Selecione uma modalidade</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Dia da Semana</label>
+                <select
+                  class="form-select"
+                  name="dia_semana"
+                  id="inputHorarioDia"
+                  required
+                >
+                  <option value="">Selecione o dia</option>
+                  <option value="Segunda">Segunda-feira</option>
+                  <option value="Terça">Terça-feira</option>
+                  <option value="Quarta">Quarta-feira</option>
+                  <option value="Quinta">Quinta-feira</option>
+                  <option value="Sexta">Sexta-feira</option>
+                  <option value="Sábado">Sábado</option>
+                  <option value="Domingo">Domingo</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Horário</label>
+                <input
+                  type="time"
+                  class="form-control"
+                  name="horario"
+                  id="inputHorarioHora"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Vagas Disponíveis</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  name="vagas_disponiveis"
+                  id="inputHorarioVagas"
+                  min="1"
+                  required
+                />
+                <small class="text-muted" id="avisoVagas"></small>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Instrutor</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  name="instrutor"
+                  id="inputHorarioInstrutor"
+                  maxlength="150"
+                />
+              </div>
+              <div class="mb-3">
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    name="ativo"
+                    id="inputHorarioAtivo"
+                    checked
+                  />
+                  <label class="form-check-label" for="inputHorarioAtivo">
+                    Horário ativo (disponível para agendamento)
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+              >
+                Cancelar
+              </button>
+              <button
+                type="submit"
+                class="btn btn-success"
+                id="btnSalvarHorario"
+              >
+                Salvar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="painel.js"></script>
+  </body>
+</html>

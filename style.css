@@ -1,0 +1,77 @@
+/* IA: Facilitador de manutenção. Esse root serve pra alterarmos a cor do site todo em um só lugar */ 
+:root {
+    --primary-gradient: linear-gradient(90deg, #FF512F 0%, #F09819 100%);
+    --dark-bg: #222;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #f8f9fa;
+}
+
+/* Rodapé ficar no final da pag */
+main {
+    flex: 1;
+}
+
+.navbar {
+    background: var(--primary-gradient) !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* !important força o CSS a ignorar o padrão do Bootstrap e usar esse padrão aqui */
+.navbar-brand, .nav-link {
+    color: white !important;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    color: #ffe6e6 !important;
+}
+
+/* Alinhamento justificado para textos longos (História) */
+.texto-justificado {
+    text-align: justify;
+    text-indent: 2em; 
+}
+
+/* Cards e Elementos */
+.card {
+    transition: transform 0.3s ease;
+    border: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Card vai dar uma subidinha quando passar o mouse */
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* Rodapé */
+footer {
+    background-color: var(--dark-bg);
+    color: white;
+    margin-top: auto;
+}
+
+/*  Página de Login/Cadastro/Painel */
+.auth-container {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+/* Imagem de Fundo igual tava o da Camila antes*/
+.bg-hero {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url(img/academia.jpg);
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 100px 0;
+}
